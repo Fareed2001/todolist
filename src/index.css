@@ -1,13 +1,271 @@
-body {
+* {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+  /* box-sizing: border-box; */
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  background-image: url("backgroungImageLight.jpg");
+  background-size: 1600px 700px;
+  padding-top: 5rem;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.headings {
+  height: 100px;
+  width: 800px;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  margin-right: 400px;
+  margin-left: 400px;
+  margin-bottom: 1rem;
+  /* position: absolute; */
+}
+
+.main-heading {
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  align-items: center;
+}
+
+.heading-text {
+  color: #333333;
+  font-weight: bold;
+  font-size: xx-large;
+}
+
+.mode {
+  position: absolute;
+  font-size: x-large;
+  right: 2rem;
+  border: none;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.container {
+  height: 100px;
+  width: 800px;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  margin-right: 400px;
+  margin-left: 400px;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.container:hover {
+  .edit-btn {
+    display: block;
+  }
+}
+
+.container:hover {
+  .delete-btn {
+    display: block;
+  }
+}
+
+.task-details {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  margin-left: 2rem;
+  margin-right: 2rem;
+  height: 76px;
+  width: 500px;
+  flex-direction: column;
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.task-text {
+  color: #333333;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.div-btn {
+  height: 76px;
+  width: auto;
+  right: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+}
+
+.edit-btn {
+  /* border: 2px solid #007bff;
+  border-radius: 50px;
+  height: 30px;*/
+  width: 30px;
+  display: none;
+  /* justify-content: space-between; */
+  border: none;
+  color: #333333;
+  font-weight: bolder;
+  font-size: large;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.delete-btn {
+  /* border: 2px solid #007bff;
+  border-radius: 50px;
+  height: 30px;*/
+  width: 30px;
+  display: none;
+  /* justify-content: space-between; */
+  border: none;
+  color: #333333;
+  font-weight: bolder;
+  font-size: large;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.add-task {
+  border-radius: 50%;
+  height: 75px;
+  width: 75px;
+  color: #333333;
+  font-size: 40px;
+  font-weight: bolder;
+  background-color: #ffffff;
+  cursor: pointer;
+  border: none;
+  position: absolute;
+  right: 25rem;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 1rem;
+  width: 400px;
+  max-width: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h2 {
+  margin-bottom: 1rem;
+  color: #333333;
+  text-align: center;
+}
+
+.modal-content input {
+  padding: 0.75rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.modal-buttons button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.modal-buttons button:first-child {
+  background-color: #af4d98;
+  color: #fff;
+}
+
+.modal-buttons button:last-child {
+  background-color: #ccc;
+  color: #333;
+}
+
+.modal-buttons button:hover {
+  opacity: 0.9;
+}
+
+/* Dark Mode */
+/* * {
+  margin: 0;
+  padding: 0;
+} */
+
+.dark-theme {
+  margin: 0;
+  /* background-image: url("dark-updated.jpg"); */
+  background-size: 1600px 700px;
+  padding: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.dark-theme .headings,
+.dark-theme .container,
+.dark-theme .add-task,
+.dark-theme .modal-content {
+  background-color: #2a2a2a;
+}
+
+.dark-theme .heading-text,
+.dark-theme .task-text,
+.dark-theme .add-task,
+.dark-theme .modal-content h2,
+.dark-theme .modal-buttons button:last-child {
+  color: #ffffff;
+}
+
+.dark-theme .modal-content input {
+  background-color: #3a3a3a;
+  color: #ffffff;
+  border: 1px solid #555;
+}
+
+.dark-theme .modal-buttons button:first-child {
+  background-color: #af4d98;
+  color: #fff;
+}
+
+.dark-theme .edit-btn,
+.dark-theme .delete-btn {
+  font-weight: bolder;
+  font-size: large;
+  cursor: pointer;
+  border: none;
+  color: #ffffff;
+  background-color: #2a2a2a;
+}
+
+.dark-theme .mode {
+  background-color: #2a2a2a;
 }
